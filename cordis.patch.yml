@@ -1,0 +1,13 @@
+# dsh-legacy-shims - one loader entry, nothing else.
+#
+# The plugin needs the web carrier (it registers an exact route for the shim
+# bundle and subscribes to the index-injection event), so it mounts after
+# whatever provides `webServer` - that is `inject` in index.js, not ordering
+# here. It sits last in the profile's bundles list for the same reason
+# dsh-market-origin-hotfix documents: mounting after dsh-web-startup-auth means
+# its route registration passes through that plugin's session wrapper, exactly
+# like the /plugins/* bundles, instead of bypassing the check.
+
+- insert:
+    - id: dsh-legacy-shims
+      name: dsh-legacy-shims

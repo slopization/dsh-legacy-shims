@@ -1,0 +1,49 @@
+{
+  "name": "dsh-legacy-shims",
+  "version": "1.0.0",
+  "description": "Head-first classic-script shims (Iterator helpers + AbortSignal.any/timeout) so the DSH web UI boots on browsers that predate ES2025",
+  "license": "MIT",
+  "author": "sodo",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "browser",
+    "polyfill",
+    "iterator-helpers"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.1.5-rc.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/slopization/dsh-legacy-shims.git"
+  },
+  "homepage": "https://github.com/slopization/dsh-legacy-shims#readme",
+  "bugs": {
+    "url": "https://github.com/slopization/dsh-legacy-shims/issues"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "src",
+    "compat",
+    "vendor",
+    "README.md",
+    "package.json"
+  ],
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}
