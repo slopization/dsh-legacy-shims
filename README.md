@@ -19,7 +19,9 @@ On a browser without the `Iterator` global that line throws `ReferenceError: Ite
 
 ## Scope
 
-Deliberately minimal: the Iterator helpers and the `AbortSignal` statics (`any`, `timeout`) — the two APIs missing across the whole window of browsers that can parse the rest of the app but predate those additions.
+Deliberately minimal: the Iterator helpers, the `AbortSignal` statics (`any`, `timeout`), and `URL.canParse` — the APIs missing across the whole window of browsers that can parse the rest of the app but predate those additions.
+
+`URL.canParse` (Chrome 120) is required by the DSH 0.2.x client's chat-node render path; without it the `conversation.chat.node` slot throws `TypeError: URL.canParse is not a function` and agent output stops rendering. The shim mirrors the spec: it returns a boolean and never throws.
 
 `abortcontroller-polyfill` is deliberately NOT used: its "only" build installs nothing when a native `AbortController` already exists, which is precisely the case here — a browser can have `AbortController`/`AbortSignal` while still predating `AbortSignal.any`. The hand-written compat file defines the missing statics against the native class instead.
 
@@ -58,6 +60,17 @@ export function apply(ctx) {
   })
 }
 ```
+
+## Rebuilding the bundle
+
+`vendor/legacy-shims.min.js` is a prebuilt classic-script IIFE (esbuild) bundling `es-iterator-helpers/auto` plus the hand-written `compat/legacy-compat.js`. To rebuild after editing the compat file:
+
+```sh
+npm install        # installs esbuild + es-iterator-helpers (devDependencies)
+npm run build      # esbuild src/entry.js --bundle --format=iife --minify --platform=browser --target=es2022
+```
+
+The `es2022` target is the highest syntax Chromium 112 fully supports, so esbuild transforms anything newer down to it while leaving the polyfill logic intact.
 
 ## License
 

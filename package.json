@@ -1,7 +1,7 @@
 {
   "name": "dsh-legacy-shims",
-  "version": "1.0.0",
-  "description": "Head-first classic-script shims (Iterator helpers + AbortSignal.any/timeout) so the DSH web UI boots on browsers that predate ES2025",
+  "version": "1.1.0",
+  "description": "Head-first classic-script shims (Iterator helpers, AbortSignal.any/timeout, URL.canParse) so the DSH web UI boots on browsers that predate ES2025",
   "license": "MIT",
   "author": "sodo",
   "keywords": [
@@ -13,6 +13,9 @@
     "iterator-helpers"
   ],
   "type": "module",
+  "scripts": {
+    "build": "esbuild src/entry.js --bundle --format=iife --minify --platform=browser --target=es2022 --outfile=vendor/legacy-shims.min.js"
+  },
   "engines": {
     "node": ">=22",
     "dsh": ">=0.1.5-rc.3"
@@ -45,5 +48,11 @@
       "patch": "./cordis.patch.yml"
     }
   },
-  "license": "MIT"
+  "devDependencies": {
+    "es-iterator-helpers": "^1.4.0",
+    "esbuild": "^0.28.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
 }

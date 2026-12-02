@@ -470,6 +470,19 @@
       try { return base === undefined ? new URL(input) : new URL(input, base); }
       catch (e) { return null; }
     });
+
+    /* URL.canParse (Chrome 120): like URL.parse but returns a boolean and
+       never throws. The 0.2.x client calls it in the chat-node render path,
+       so without it the whole conversation.chat.node slot crashes. */
+    define(URL, "canParse", function (input, base) {
+      try {
+        if (base === undefined) new URL(input);
+        else new URL(input, base);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    });
   }
 
   if (typeof DOMException !== "function") {
